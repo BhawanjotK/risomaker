@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Download, FileImage } from "lucide-react";
+import { Eye, EyeOff, Download, FileImage, ArrowUp, ArrowDown } from "lucide-react";
 import { InkPicker } from "./InkPicker";
 
 const CHANNELS = [
@@ -26,7 +26,16 @@ function Row({ label, children, testId }) {
   );
 }
 
-export function LayerRow({ layer, index, onChange, onExportPNG, onExportSVG }) {
+export function LayerRow({
+  layer,
+  index,
+  total,
+  onChange,
+  onExportPNG,
+  onExportSVG,
+  onMoveUp,
+  onMoveDown,
+}) {
   const set = (patch) => onChange({ ...layer, ...patch });
 
   return (
@@ -51,6 +60,28 @@ export function LayerRow({ layer, index, onChange, onExportPNG, onExportSVG }) {
           aria-label="Toggle layer visibility"
         >
           {layer.visible ? <Eye size={12} strokeWidth={2.5} /> : <EyeOff size={12} strokeWidth={2.5} />}
+        </button>
+        <button
+          type="button"
+          onClick={onMoveUp}
+          disabled={index === 0}
+          title="Move layer up (renders earlier / under)"
+          className="border-2 border-[#111111] w-6 h-6 flex items-center justify-center bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#F4F1EA] disabled:hover:text-[#111111]"
+          data-testid={`layer-${index + 1}-move-up`}
+          aria-label="Move layer up"
+        >
+          <ArrowUp size={12} strokeWidth={2.5} />
+        </button>
+        <button
+          type="button"
+          onClick={onMoveDown}
+          disabled={index === total - 1}
+          title="Move layer down (renders later / over)"
+          className="border-2 border-[#111111] w-6 h-6 flex items-center justify-center bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#F4F1EA] disabled:hover:text-[#111111]"
+          data-testid={`layer-${index + 1}-move-down`}
+          aria-label="Move layer down"
+        >
+          <ArrowDown size={12} strokeWidth={2.5} />
         </button>
         <div className="flex-1 min-w-0">
           <InkPicker

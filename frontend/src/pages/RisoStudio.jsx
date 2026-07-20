@@ -14,6 +14,7 @@ import {
 
 import { UploadZone } from "@/components/riso/UploadZone";
 import { LayerRow } from "@/components/riso/LayerRow";
+import { RecipesPanel } from "@/components/riso/RecipesPanel";
 import { DEFAULT_LAYERS, PRESETS, RISO_INKS } from "@/lib/palette";
 import {
   extractChannel,
@@ -50,6 +51,16 @@ export default function RisoStudio() {
   const [misreg, setMisreg] = useState(1.5);
   const [grain, setGrain] = useState(0.35);
   const [rendering, setRendering] = useState(false);
+  const [recipes, setRecipes] = useState(() => {
+    try {
+      const raw = localStorage.getItem("riso-lab-recipes");
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
 
   const previewCanvasRef = useRef(null);
   const layerCanvasesRef = useRef([]); // filled during render
@@ -189,6 +200,54 @@ export default function RisoStudio() {
   };
   const removeLayer = (idx) => {
     setLayers((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev));
+  };
+
+  const moveLayer = (idx, dir) => {
+    setLayers((prev) => {
+      const j = idx + dir;
+      if (j < 0 || j >= prev.length) return prev;
+      const next = prev.slice();
+      [next[idx], next[j]] = [next[j], next[idx]];
+      return next;
+    });
+  };
+
+  const saveRecipe = (name) => {
+    const recipe = {
+      id: `r-${Date.now().toString(36)}`,
+      name,
+      createdAt: new Date().toISOString(),
+      layers: layers.map((l) => ({ ...l })),
+      paper,
+      misreg,
+      grain,
+    };
+    setRecipes((prev) => {
+      const next = [recipe, ...prev].slice(0, 30);
+      try {
+        localStorage.setItem("riso-lab-recipes", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    toast.success(`Recipe saved: ${name}`);
+  };
+
+  const applyRecipe = (r) => {
+    setLayers(r.layers.map((l, i) => ({ ...l, id: `L${i + 1}` })));
+    if (r.paper) setPaper(r.paper);
+    if (typeof r.misreg === "number") setMisreg(r.misreg);
+    if (typeof r.grain === "number") setGrain(r.grain);
+    toast.success(`Recipe applied: ${r.name}`);
+  };
+
+  const deleteRecipe = (id) => {
+    setRecipes((prev) => {
+      const next = prev.filter((r) => r.id !== id);
+      try {
+        localStorage.setItem("riso-lab-recipes", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
   };
 
   const applyPreset = (preset) => {
@@ -423,6 +482,14 @@ export default function RisoStudio() {
             </div>
           </div>
 
+          {/* Recipes */}
+          <RecipesPanel
+            recipes={recipes}
+            onSave={saveRecipe}
+            onApply={applyRecipe}
+            onDelete={deleteRecipe}
+          />
+
           {/* Paper */}
           <div className="border-b-2 border-[#111111] p-4">
             <div className="flex items-center justify-between mb-3">
@@ -516,9 +583,12 @@ export default function RisoStudio() {
                   <LayerRow
                     layer={L}
                     index={i}
+                    total={layers.length}
                     onChange={(nl) => updateLayer(i, nl)}
                     onExportPNG={() => exportLayerPNG(i)}
                     onExportSVG={() => exportLayerSVG(i)}
+                    onMoveUp={() => moveLayer(i, -1)}
+                    onMoveDown={() => moveLayer(i, 1)}
                   />
                   {layers.length > 1 && (
                     <button
