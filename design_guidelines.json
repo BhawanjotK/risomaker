@@ -1,0 +1,121 @@
+{
+  "theme": "light",
+  "mood": "Boutique print studio, indie zine maker, tactile, mechanical, neo-brutalist. No soft SaaS vibes. It must feel like an analog machine interface.",
+  "typography": {
+    "fonts": [
+      {
+        "family": "Syne",
+        "usage": "Main logo, H1, H2, primary export buttons. Gives an arty, slightly distorted print feel.",
+        "import": "@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap');"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "usage": "Body, technical controls, layer names, dials, input labels, slider values.",
+        "import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');"
+      }
+    ],
+    "scale_rules": {
+      "h1": "text-4xl md:text-5xl font-black tracking-tighter uppercase font-['Syne']",
+      "h2": "text-2xl md:text-3xl font-bold tracking-tight uppercase font-['Syne']",
+      "body": "text-sm font-mono tracking-tight font-['IBM_Plex_Mono']",
+      "labels": "text-xs font-mono uppercase tracking-[0.1em] font-['IBM_Plex_Mono'] text-[#555555]"
+    }
+  },
+  "colors": {
+    "background": {
+      "paper": "#F4F1EA",
+      "panel": "#EAE7DF",
+      "canvas_bg": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#111111",
+      "secondary": "#555555"
+    },
+    "borders": {
+      "default": "#111111",
+      "subtle": "#CFCAC0"
+    },
+    "riso_inks": [
+      {"name": "Black", "hex": "#000000"},
+      {"name": "Burgundy", "hex": "#914E72"},
+      {"name": "Blue", "hex": "#0078BF"},
+      {"name": "Green", "hex": "#00A95C"},
+      {"name": "Medium Blue", "hex": "#3255A4"},
+      {"name": "Bright Red", "hex": "#F15060"},
+      {"name": "Risofederal Blue", "hex": "#3D5588"},
+      {"name": "Purple", "hex": "#765BA7"},
+      {"name": "Teal", "hex": "#00838A"},
+      {"name": "Flat Gold", "hex": "#BB8B41"},
+      {"name": "Hunter Green", "hex": "#407060"},
+      {"name": "Red", "hex": "#FF665E"},
+      {"name": "Brown", "hex": "#925F52"},
+      {"name": "Yellow", "hex": "#FFE800"},
+      {"name": "Marine Red", "hex": "#D2515E"},
+      {"name": "Orange", "hex": "#FF6C2F"},
+      {"name": "Fluorescent Pink", "hex": "#FF48B0"},
+      {"name": "Light Grey", "hex": "#88898A"},
+      {"name": "Metallic Gold", "hex": "#AC936E"},
+      {"name": "Crimson", "hex": "#E45D50"},
+      {"name": "Cornflower", "hex": "#62A8E5"},
+      {"name": "Mint", "hex": "#82D8D5"},
+      {"name": "Kelly Green", "hex": "#67B346"},
+      {"name": "Sea Blue", "hex": "#0074A2"},
+      {"name": "Fluorescent Orange", "hex": "#FF7477"}
+    ]
+  },
+  "layout": {
+    "structure": "Grid-based asymmetrical layout. Screen height locked on desktop (h-screen overflow-hidden) like a professional creative workstation.",
+    "grid_columns": "grid-cols-1 lg:grid-cols-12 gap-0",
+    "panels": {
+      "header": "col-span-full border-b-2 border-[#111111] p-4 flex justify-between items-center bg-[#F4F1EA] z-50",
+      "canvas_area": "col-span-1 lg:col-span-8 lg:border-r-2 border-[#111111] bg-[#EAE7DF] relative p-4 md:p-8 flex items-center justify-center h-[50vh] lg:h-[calc(100vh-70px)] overflow-hidden",
+      "controls_area": "col-span-1 lg:col-span-4 bg-[#F4F1EA] h-auto lg:h-[calc(100vh-70px)] overflow-y-auto"
+    },
+    "controls_internal": "flex flex-col gap-0 divide-y-2 divide-[#111111]"
+  },
+  "visual_enhancers": {
+    "textures": "Add a global CSS noise background (`url('data:image/svg+xml,...')`) or an SVG noise filter overlay with `pointer-events-none opacity-20 mix-blend-multiply` to simulate paper grain across the preview.",
+    "shadows": "Hard brutalist shadows only. E.g., `shadow-[4px_4px_0px_0px_#111111]`. No soft blur shadows (no `shadow-md` or `shadow-lg`).",
+    "borders": "Exposed grid skeleton. Sharp corners (`rounded-none`). 2px black borders on major panels, 2px on buttons.",
+    "misregistration": "Simulate print misregistration on button hover: translate text -2px up/left and leave a Fluorescent Pink (`#FF48B0`) text-shadow behind."
+  },
+  "components": {
+    "buttons": "Brutalist. Sharp edges. `border-2 border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-none px-6 py-3 font-mono font-bold uppercase`. Action buttons (Export) should have the hard shadow.",
+    "sliders": "Custom range inputs. Thin black track (`h-0.5 bg-[#111111]`), blocky square thumb (`h-4 w-4 bg-[#111111] cursor-grab`).",
+    "layer_panel": "A bordered block for each color layer (up to 4). Must include: drag handle icon, layer visibility toggle, ink color swatch dropdown, and a threshold/density slider.",
+    "ink_swatch": "A simple square `w-6 h-6 border-2 border-[#111111] inline-block` filled with the selected Riso ink color.",
+    "toggles": "Square toggle buttons instead of standard iOS-style pill switches. `border-2 border-[#111111] w-6 h-6 flex items-center justify-center` with an 'X' or solid square when active."
+  },
+  "motion": {
+    "rules": [
+      "No soft/easing transitions for layout. Interactions must feel mechanical and instant.",
+      "Hover states should be sharp.",
+      "Use strict transforms for interactions, no bouncy springs."
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure all text against the #F4F1EA background meets minimum 4.5:1 contrast. Primary text is #111111.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"export-png-button\"`)."
+  },
+  "instructions_to_main_agent": [
+    "You are building a client-side Riso print simulator web app.",
+    "DO NOT use a generic SaaS layout. It must look like a brutalist indie print shop tool with an exposed grid structure (heavy 2px black borders).",
+    "Image Processing Logic: Use HTML Canvas Context 2D. You must implement image thresholding, halftone/ordered dithering logic (Bayer matrix), and multiply blending (`globalCompositeOperation = 'multiply'`) for the layers.",
+    "Implement up to 4 separable layers. Each layer needs its own dither threshold/contrast, dot size (if halftone), and selected Riso ink color.",
+    "Export: Provide capabilities to export the composited image (PNG), separated layers (PNGs), and optionally vectorize to SVG if you can implement a basic client-side tracer, otherwise embed PNG in SVG.",
+    "The UI must be pure raw HTML/Tailwind styling. If using Shadcn components (like Dropdown/Slider), heavily customize them to remove all `border-radius`, replace soft shadows with hard `shadow-[4px_4px_0px_0px_#111111]`, and use Mono typography.",
+    "Include an upload zone for PNG/SVG that occupies the empty canvas state.",
+    "Ensure `data-testid` attributes are placed on sliders, color pickers, and export buttons for testing."
+  ],
+  "image_urls": {
+    "default_preview": "https://images.unsplash.com/photo-1662485966925-8fda1fdd0f72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxyaXNvJTIwcHJpbnQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3ODQ1NTM3MzV8MA&ixlib=rb-4.1.0&q=85",
+    "description": "A default sample portrait drawing to show the Riso effect if the user hasn't uploaded anything."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You MUST NOT apply universal transition (transition: all).",
+    "You MUST NOT center align the app container (.App { text-align: left; }).",
+    "Use 2-3x more spacing than typical within panels for breathing room.",
+    "All containers/cards must have sharp edges (rounded-none).",
+    "Toasts: Use sonner."
+  ]
+}
