@@ -1,0 +1,29 @@
+{
+  "summary": "First testing pass for client-side Risograph converter (RISO/LAB). Verified all requested frontend flows via Playwright against public REACT_APP_BACKEND_URL. All 17 checks passed with zero console errors. Uploaded an in-browser generated PNG, exercised presets, layer controls, mode/channel/ink pickers, paper swatches, threshold slider, add/remove layer bounds, and all three export flows (combined PNG, separated PNGs, separated SVGs) — downloads were triggered with expected filenames. Reset returned the app to the upload dropzone and disabled export buttons when no image is loaded. App is purely client-side; no backend testing performed (none required).",
+  "tested_scope": ["frontend", "integration"],
+  "passed": [
+    "App loads at / with header, upload-dropzone, presets, paper controls, color plates and export section — no console errors",
+    "Image upload via file input (simulated File) renders preview-canvas with non-empty pixels (~1.5s)",
+    "preset-cmyk-riso applies 4 layers (layer-4-remove present) and re-renders",
+    "add-layer-button disabled at 4 layers",
+    "layer-2-remove removes the layer",
+    "preset-mono-pink collapses to 1 layer",
+    "layer-1-visibility toggles hide/show",
+    "layer-1-mode-dither and layer-1-mode-halftone switch modes and re-render",
+    "layer-1-channel-LUM switches channel",
+    "layer-1-ink-picker opens; 25 ink-option-* swatches available; selection updates layer",
+    "paper-charcoal changes preview background",
+    "layer-1-threshold slider updates value and preview",
+    "export-combined-png triggers download of {name}-combined.png",
+    "export-all-png downloads one PNG per visible layer (verified 2 files for 2 visible layers)",
+    "export-all-svg downloads one SVG per visible layer",
+    "reset-button returns to upload dropzone",
+    "export buttons disabled when no image is loaded"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "100% (17/17)"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "SVG content markup (circle vs image tags) was not byte-inspected — download filenames and success toast confirmed. Console errors: 0. Total downloads observed: 5 across the export flows."
+}
