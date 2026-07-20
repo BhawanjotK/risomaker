@@ -185,14 +185,22 @@ export function renderFlat(map, ctx, hexColor) {
 }
 
 // Compose an array of same-sized layer canvases via multiply onto paper.
+// If paperHex === null → transparent background (layers drawn as source-over
+// so their own colors + alpha remain intact; used for cutout PNG export).
 export function composeLayers(layerCanvases, targetCtx, paperHex = "#F4F1EA") {
   const w = targetCtx.canvas.width;
   const h = targetCtx.canvas.height;
   targetCtx.save();
-  targetCtx.globalCompositeOperation = "source-over";
-  targetCtx.fillStyle = paperHex;
-  targetCtx.fillRect(0, 0, w, h);
-  targetCtx.globalCompositeOperation = "multiply";
+  targetCtx.clearRect(0, 0, w, h);
+  if (paperHex) {
+    targetCtx.globalCompositeOperation = "source-over";
+    targetCtx.fillStyle = paperHex;
+    targetCtx.fillRect(0, 0, w, h);
+    targetCtx.globalCompositeOperation = "multiply";
+  } else {
+    // Transparent background — stack the layer canvases directly.
+    targetCtx.globalCompositeOperation = "source-over";
+  }
   for (const c of layerCanvases) {
     targetCtx.drawImage(c, 0, 0);
   }

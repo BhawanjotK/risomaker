@@ -210,6 +210,22 @@ export default function RisoStudio() {
     canvasToPNG(c, `${slugify(sourceName || "riso")}-combined.png`);
   };
 
+  const exportTransparentPNG = () => {
+    if (!sourceCanvas) return;
+    const canvases = layerCanvasesRef.current;
+    if (!canvases || !canvases.length) return;
+    // Compose visible layers on a transparent canvas.
+    const w = sourceCanvas.width;
+    const h = sourceCanvas.height;
+    const out = document.createElement("canvas");
+    out.width = w;
+    out.height = h;
+    const octx = out.getContext("2d");
+    const visible = canvases.filter((_, i) => layers[i]?.visible);
+    composeLayers(visible, octx, null);
+    canvasToPNG(out, `${slugify(sourceName || "riso")}-combined-transparent.png`);
+  };
+
   const exportAllPNG = () => {
     const canvases = layerCanvasesRef.current;
     if (!canvases || !canvases.length) return;
@@ -536,6 +552,15 @@ export default function RisoStudio() {
               data-testid="export-combined-png"
             >
               <Download size={12} strokeWidth={2.5} /> Combined PNG
+            </button>
+            <button
+              type="button"
+              onClick={exportTransparentPNG}
+              disabled={!sourceCanvas}
+              className="btn-riso"
+              data-testid="export-transparent-png"
+            >
+              <Download size={12} strokeWidth={2.5} /> Combined · Transparent BG
             </button>
             <button
               type="button"
